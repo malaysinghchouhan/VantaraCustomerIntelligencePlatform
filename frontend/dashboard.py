@@ -2,15 +2,20 @@
 
 from __future__ import annotations
 
+import sys
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 import joblib
 import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-ART = Path("models_artifacts")
-DATA = Path("data/processed/customer_features.parquet")
+ART = ROOT / "models_artifacts"
+DATA = ROOT / "data" / "processed" / "customer_features.parquet"
 
 
 @st.cache_data
@@ -101,7 +106,7 @@ def main():
                     proba = model.predict_proba(X)[:, 1]
                     st.metric("Churn Probability", f"{proba[0]:.3f}")
                     # SHAP force plot image if exists
-                    img = Path("docs/shap_summary.png")
+                    img = ROOT / "docs" / "shap_summary.png"
                     if img.exists():
                         st.image(str(img))
             except Exception as e:

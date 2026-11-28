@@ -3,7 +3,12 @@
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 from fastapi import APIRouter
 
@@ -23,7 +28,7 @@ def health() -> HealthResponse:
 def metadata() -> MetadataResponse:
     art = get_artifacts()
     metrics = {}
-    p = Path("models_artifacts/classical_results.json")
+    p = ROOT / "models_artifacts" / "classical_results.json"
     if p.exists():
         metrics = json.loads(p.read_text())
     return MetadataResponse(model_name=art["best_name"], features=art["feature_cols"], metrics=metrics)
