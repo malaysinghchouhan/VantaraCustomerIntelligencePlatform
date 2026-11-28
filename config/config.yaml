@@ -1,0 +1,55 @@
+# Customer Behavior Prediction Platform - configuration
+project:
+  name: customer-behavior-prediction
+  random_seed: 42
+
+paths:
+  raw_data: data/raw/online_retail_II.xlsx
+  interim_data: data/interim/transactions_clean.parquet
+  processed_data: data/processed/customer_features.parquet
+  artifacts: models_artifacts
+  logs: logs
+
+data:
+  sheets:
+    - "Year 2009-2010"
+    - "Year 2010-2011"
+  customer_id_col: "Customer ID"
+  date_col: "InvoiceDate"
+  invoice_col: "Invoice"
+  stock_col: "StockCode"
+  desc_col: "Description"
+  qty_col: "Quantity"
+  price_col: "Price"
+  country_col: "Country"
+
+cleaning:
+  drop_missing_customer_for_customer_level: true
+  min_price: 0.0
+  iqr_multiplier: 1.5
+  bulk_qty_threshold: 1000
+
+features:
+  churn_horizon_days: 90
+  cutoff_date: null  # if null, derived from max invoice date - horizon
+  recency_reference: null
+
+modeling:
+  test_size: 0.15
+  val_size: 0.15
+  cv_folds: 5
+  churn_threshold: 0.5
+
+training:
+  n_jobs: -1
+  max_iter: 1000
+
+api:
+  host: 0.0.0.0
+  port: 8000
+
+database:
+  url: ${DATABASE_URL}
+
+logging:
+  level: INFO

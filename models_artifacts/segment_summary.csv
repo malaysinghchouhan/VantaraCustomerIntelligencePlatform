@@ -1,0 +1,8 @@
+segment,n_customers,recency_mean,frequency_mean,monetary_mean,engagement_mean,churn_rate,label
+0,2445,327.81,1.93,476.04,0.17,0.78,Lapsed / At Risk
+1,137,172.94,4.27,3853.84,0.25,0.55,Mid-Value Regular
+2,12,4.08,185.83,171102.94,0.63,0.0,Champions
+3,20,240.45,4.15,1765.89,0.22,0.55,Mid-Value Regular (3)
+4,33,224.55,3.94,2067.95,0.22,0.55,Mid-Value Regular (4)
+5,92,145.71,9.03,3312.58,0.27,0.39,Champions (5)
+6,2561,95.89,10.83,3550.79,0.3,0.37,Champions (6)
